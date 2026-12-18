@@ -32,6 +32,8 @@ libmousepad_sources = [
   'mousepad-settings-store.h',
   'mousepad-settings.c',
   'mousepad-settings.h',
+  'mousepad-smooth-scroll.c',
+  'mousepad-smooth-scroll.h',
   'mousepad-statusbar.c',
   'mousepad-statusbar.h',
   'mousepad-util.c',
@@ -122,6 +124,23 @@ install_data('org.xfce.mousepad.gschema.xml', install_dir: gio_schemasdir)
 
 xvfb_run = find_program('xvfb-run', required: false)
 if xvfb_run.found()
+  smooth_scroll_test = executable(
+    'test-smooth-scroll',
+    '../tests/test-smooth-scroll.c',
+    c_args: ['-UG_DISABLE_ASSERT', '-UG_DISABLE_CHECKS'],
+    include_directories: include_directories('..'),
+    dependencies: [glib, gtk, gtksourceview],
+    link_with: libmousepad,
+    build_by_default: false,
+  )
+  test(
+    'smooth-scroll',
+    xvfb_run,
+    args: ['-a', smooth_scroll_test],
+    env: ['GSETTINGS_BACKEND=memory', 'GDK_BACKEND=x11', 'NO_AT_BRIDGE=1'],
+    is_parallel: false,
+    timeout: 30,
+  )
   modified_tabs_test = executable(
     'test-modified-tabs',
     '../tests/test-modified-tabs.c',

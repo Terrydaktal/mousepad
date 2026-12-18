@@ -151,6 +151,25 @@
       <summary>Paste the primary selection with the middle mouse button</summary>
       <description>When true, middle-clicking in the editor pastes the primary selection.</description>
     </key>
+    <key name="smooth-scrolling" type="b">
+      <default>true</default>
+      <summary>Animate mouse wheel scrolling and settle touchpad gestures</summary>
+    </key>
+    <key name="smooth-scroll-wheel-lines" type="d">
+      <range min="0.5" max="12.0"/>
+      <default>4.0</default>
+      <summary>Displayed lines per mouse wheel notch</summary>
+    </key>
+    <key name="smooth-scroll-wheel-duration" type="u">
+      <range min="50" max="600"/>
+      <default>155</default>
+      <summary>Mouse wheel animation duration in milliseconds</summary>
+    </key>
+    <key name="smooth-scroll-trackpad-settle" type="u">
+      <range min="20" max="300"/>
+      <default>200</default>
+      <summary>Time in milliseconds to align text after a touchpad gesture</summary>
+    </key>
     <!-- Should be "font" or "font-desc" but left at "font-name" for backward compatibility -->
     <key name="font-name" type="s">
       <default>'Monospace 10'</default>

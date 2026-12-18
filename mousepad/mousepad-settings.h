@@ -54,6 +54,10 @@ G_BEGIN_DECLS
 #define MOUSEPAD_SETTING_MATCH_BRACES "preferences.view.match-braces"
 #define MOUSEPAD_SETTING_COLOR_SCHEME "preferences.view.color-scheme"
 #define MOUSEPAD_SETTING_MIDDLE_CLICK_PASTE "preferences.view.middle-click-paste"
+#define MOUSEPAD_SETTING_SMOOTH_SCROLLING "preferences.view.smooth-scrolling"
+#define MOUSEPAD_SETTING_SMOOTH_SCROLL_WHEEL_LINES "preferences.view.smooth-scroll-wheel-lines"
+#define MOUSEPAD_SETTING_SMOOTH_SCROLL_WHEEL_DURATION "preferences.view.smooth-scroll-wheel-duration"
+#define MOUSEPAD_SETTING_SMOOTH_SCROLL_TRACKPAD_SETTLE "preferences.view.smooth-scroll-trackpad-settle"
 
 #define MOUSEPAD_SETTING_TOOLBAR_STYLE "preferences.window.toolbar-style"
 #define MOUSEPAD_SETTING_TOOLBAR_ICON_SIZE "preferences.window.toolbar-icon-size"

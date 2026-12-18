@@ -19,6 +19,7 @@
 #include "mousepad-document.h"
 #include "mousepad-marshal.h"
 #include "mousepad-settings.h"
+#include "mousepad-smooth-scroll.h"
 #include "mousepad-util.h"
 #include "mousepad-view.h"
 #include "mousepad-window.h"
@@ -289,6 +290,7 @@ mousepad_document_init (MousepadDocument *document)
   document->textview = g_object_new (MOUSEPAD_TYPE_VIEW, "buffer", document->buffer, NULL);
   gtk_container_add (GTK_CONTAINER (document), GTK_WIDGET (document->textview));
   gtk_widget_show (GTK_WIDGET (document->textview));
+  mousepad_smooth_scroll_attach (document);
 
   /* also allow dropping of uris and tabs in the textview */
   target_list = gtk_drag_dest_get_target_list (GTK_WIDGET (document->textview));
@@ -356,9 +358,9 @@ mousepad_document_scroll_event (GtkWidget *widget,
 {
   g_return_val_if_fail (MOUSEPAD_IS_DOCUMENT (widget), FALSE);
 
-  /* do not scroll text while zooming in or out */
+  /* Skip GtkScrolledWindow and let the window handle Ctrl+wheel zoom. */
   if (event->state & GDK_CONTROL_MASK)
-    return TRUE;
+    return GDK_EVENT_PROPAGATE;
 
   return GTK_WIDGET_CLASS (mousepad_document_parent_class)->scroll_event (widget, event);
 }
