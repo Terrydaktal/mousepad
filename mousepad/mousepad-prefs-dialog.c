@@ -41,6 +41,9 @@
 #define WID_TAB_WIDTH_SPIN "/prefs/editor/indentation/tab-width-spin"
 #define WID_TAB_MODE_COMBO "/prefs/editor/indentation/tab-mode-combo"
 #define WID_SMART_HOME_END_COMBO "/prefs/editor/smart-keys/smart-home-end-combo"
+#define WID_WHEEL_LINES_SPIN "/prefs/editor/scrolling/wheel-lines"
+#define WID_WHEEL_DURATION_SPIN "/prefs/editor/scrolling/wheel-duration"
+#define WID_TRACKPAD_SETTLE_SPIN "/prefs/editor/scrolling/trackpad-settle"
 
 /* Window page */
 #define WID_TOOLBAR_STYLE_COMBO "/prefs/window/toolbar/style-combo"
@@ -676,6 +679,12 @@ mousepad_prefs_dialog_init (MousepadPrefsDialog *self)
                          gtk_builder_get_object (self->builder, WID_RIGHT_MARGIN_SPIN),
                          "value", G_SETTINGS_BIND_DEFAULT);
   MOUSEPAD_SETTING_BIND (TAB_WIDTH, gtk_builder_get_object (self->builder, WID_TAB_WIDTH_SPIN),
+                         "value", G_SETTINGS_BIND_DEFAULT);
+  MOUSEPAD_SETTING_BIND (SMOOTH_SCROLL_WHEEL_LINES, gtk_builder_get_object (self->builder, WID_WHEEL_LINES_SPIN),
+                         "value", G_SETTINGS_BIND_DEFAULT);
+  MOUSEPAD_SETTING_BIND (SMOOTH_SCROLL_WHEEL_DURATION, gtk_builder_get_object (self->builder, WID_WHEEL_DURATION_SPIN),
+                         "value", G_SETTINGS_BIND_DEFAULT);
+  MOUSEPAD_SETTING_BIND (SMOOTH_SCROLL_TRACKPAD_SETTLE, gtk_builder_get_object (self->builder, WID_TRACKPAD_SETTLE_SPIN),
                          "value", G_SETTINGS_BIND_DEFAULT);
 
   /* bind simple combo boxes to the settings */

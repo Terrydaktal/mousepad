@@ -236,6 +236,7 @@ static const GActionEntry dialog_actions[] = {
   { MOUSEPAD_SETTING_INDENT_ON_TAB, mousepad_application_toggle_activate, NULL, "false", NULL },
   { MOUSEPAD_SETTING_SMART_BACKSPACE, mousepad_application_toggle_activate, NULL, "false", NULL },
   { MOUSEPAD_SETTING_MIDDLE_CLICK_PASTE, mousepad_application_toggle_activate, NULL, "false", NULL },
+  { MOUSEPAD_SETTING_SMOOTH_SCROLLING, mousepad_application_toggle_activate, NULL, "true", NULL },
 
   /* "Window" tab */
   { MOUSEPAD_SETTING_CLIENT_SIDE_DECORATIONS, mousepad_application_toggle_activate, NULL, "false", NULL },
